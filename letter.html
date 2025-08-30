@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Letter for You</title>
+<style>
+:root{
+  --page: #f5f0e1;
+  --card: #ffffff;
+  --paper: #fdf6e3;
+  --accent: #8b5e3c;
+  --text: #3e2f1c;
+  --danger: #b23b3b;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Georgia, serif;
+  background-color: var(--page);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+  color: var(--text);
+  flex-direction: column;
+}
+#quiz-card { background: var(--card); width: 420px; padding: 24px; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.12); text-align: center;}
+#quiz-card h2 { margin: 0 0 12px 0; font-size: 20px;}
+#answer { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #cfc7ba; font-size: 15px;}
+#submit { margin-top: 12px; padding: 10px 18px; background: var(--accent); color: #fff; border: none; border-radius: 8px; cursor: pointer; font-size: 15px;}
+#submit:hover { opacity: 0.95; }
+#feedback { margin-top: 12px; font-weight: bold; color: var(--danger);}
+#click-stage { text-align: center; margin-top: 18px;}
+#click-btn { padding: 10px 18px; background: var(--accent); color: white; border: none; border-radius: 8px; cursor: pointer; font-size: 16px;}
+#click-feedback { margin-top: 10px; font-weight: 600; }
+#letter { width: 640px; max-width: 95%; min-height: 1400px; opacity: 0; transform: translateY(12px); transition: opacity 600ms ease, transform 600ms ease; display: none; margin-top: 20px;}
+#letter.visible { display: block; opacity: 1; transform: translateY(0);}
+.letter-body { background: var(--paper); padding: 36px; border-radius: 10px; border: 1px solid #d1c5a8; box-shadow: 0 10px 26px rgba(0,0,0,0.12); text-align: left; color: var(--text); position: relative; min-height: 100%; }
+.letter-body p { margin: 18px 0; line-height: 1.6; }
+.letter-body h2 { margin-top: 0; font-style: italic; }
+.ender { position: absolute; bottom: 20px; left: 20px; font-style: italic; font-weight: 700; line-height: 1.2; }
+</style>
+</head>
+<body>
+<div id="quiz-card">
+  <h2 id="question">What is your favorite color?</h2>
+  <input id="answer" type="text" placeholder="Type your answer here">
+  <button id="submit">Submit</button>
+  <p id="feedback" aria-live="polite"></p>
+</div>
+
+<div id="click-stage" style="display:none;">
+  <button id="click-btn">Click me</button>
+  <p id="click-feedback"></p>
+</div>
+
+<div id="letter" style="display:none;">
+  <div class="letter-body">
+    <h2>To my Dearest,</h2>
+    <p>I know sa course sa atoang in ani ron, permi jud ka matrigger, the solution I gave you before was kanang let’s try to be open sa usag-usa kay ang primarily cause sa triggers was us holding back, unya it would create a misunderstanding ba maong that solution worked perfectly or smoothly, and really im still grateful nga we established something like that</p>
+    <p>Sa kani nga situation mn gud langing, oo open nmn ta duha, but sometimes kani lagy when big triggers comes up and since we’re both rookie pa sa in ani nga butang, wala gyud ta kahibalo unsay buhaton—even ako</p>
+    <p>know nga you have your ways of dealing with it, my love. Pero I honestly think it’s unhealthy lang gyud. Maong bisan wala koy ma-offer ato sa call, langlang, I still insisted nga mangita ta lain ways to deal with your triggers aanndd ive come to a point where I realize nga instead of shutting yourself off, mas maayo if we try other ways together. Like we can listen to a preaching, talk about the Bible or its stories, look at peaceful images sa Pinterest, pick house designs and plan what to put in our bedroom, do fun activities, talk about our dreams in life, or even watch cartoons nga makahatag ug nostalgia—yk stuff like that, we can always try to divert rba gyud. I know it will be hard, but I’m w u through it mn langging</p>
+    <p>kay the purpose ani, lablaab, is dili lang to distract you ba, but to build the habit of dealing ir facing triggers with something healthy btaw or meaningfuul. If we keep doing this mn gud, eventually you will no longer see shutting off as the default response. Instead, your default will be somewhat connection na—reaching out, sharing, and choosing peace over silence. In the long run, we wouldnt be facing it like this na kay we know how to deal with it naman, thisll also help you heal, one trigger at a time, without shutting yourself off sa tanan. Ill make sure you get used to stuff like this, a healthy coping mechanism</p>
+    <p>and i also want you to know ba, kay ive noticed nga whatever you feel if dili gani na nimo ma show or maingon to the person youre feeling it with they wouldnt really feel it pud, so im trying to be vocal najud when it comes to like this. Kayasa ka cringe ani sa dili nako oi bad boy mn ko no really ano ra to maybe assure u rapud nga youre the only one i want and i am here because i like being here yk, with you. and if this helps telling you this I really cant love someone else because i love you yk and I’m really, really proud of you—proud of the way you try, proud of how you always give your best, proud that even when school and life get heavy, you don’t give up. Something that I really admire gyud nimo</p>
+    <p>langging, I only got here mn because of Him, and every day i wont get tired of thanking Him that he blessed nimo, I’m so grateful nga He graced me with you</p>
+    <div class="ender">
+      <p>Through Him, With love and faith,</p>
+      <p>Tods</p>
+    </div>
+  </div>
+</div>
+
+<script>
+const questions = [
+  { q: "What is your favorite color?", a: ["white","black","white and black","black and white","white & black","black & white","both"] },
+  { q: "Rose or Tulips?", a: ["rose","roses"] },
+  { q: "Books or Movies?", a: ["books"] },
+  { q: "Who is your favorite author?", a: ["c.s lewis","cs lewis","c s lewis","ethel barrett","francine rivers","francine river"] },
+  { q: "How many children do you think I want?", a: ["10","ten"] }
+];
+let idx = 0;
+const qEl = document.getElementById("question");
+const inputEl = document.getElementById("answer");
+const submitBtn = document.getElementById("submit");
+const feedbackEl = document.getElementById("feedback");
+const clickStageEl = document.getElementById("click-stage");
+const clickBtn = document.getElementById("click-btn");
+const clickFeedbackEl = document.getElementById("click-feedback");
+const letterEl = document.getElementById("letter");
+function showQuestion() { qEl.textContent = questions[idx].q; inputEl.value=""; feedbackEl.textContent=""; inputEl.focus(); }
+showQuestion();
+inputEl.addEventListener("keydown",(e)=>{if(e.key==="Enter")submitBtn.click();});
+submitBtn.addEventListener("click",()=>{
+  const val = inputEl.value.trim().toLowerCase();
+  if(questions[idx].a.includes(val)){idx++; if(idx<questions.length){showQuestion();}else{document.getElementById("quiz-card").style.display="none"; clickStageEl.style.display="block"; clickBtn.focus();}}
+  else{feedbackEl.textContent="Wrong! You owe me a picture.";}
+});
+let clickStage=0;
+clickBtn.addEventListener("click",()=>{
+  clickStage++;
+  if(clickStage===1){clickFeedbackEl.textContent="You're too slow.";}
+  else if(clickStage===2){clickFeedbackEl.textContent="Faster!";}
+  else{clickStageEl.style.display="none"; letterEl.style.display="block"; setTimeout(()=>{letterEl.classList.add("visible"); letterEl.setAttribute("aria-hidden","false"); letterEl.scrollIntoView({behavior:"smooth",block:"start"});},100);}
+});
+</script>
+</body>
+</html>
